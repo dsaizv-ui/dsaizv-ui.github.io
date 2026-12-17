@@ -139,19 +139,30 @@ site-header { background: var(--color); color: var(--on); }
 .career b { font-weight: 600; display: block; }
 
 /* ---------- 5 Room ---------- */
-.room { background: var(--ink); color: var(--paper); padding: clamp(1rem, 1.7vw, 1.6rem); width: 100%; max-width: 25.5rem; justify-self: end; }
-.room .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; position: relative; aspect-ratio: 1; }
-.room .cell { background: #2a4639; border: 0; padding: 0; position: relative; }
-.room .wall { background: #0b1612; box-shadow: inset 0 0 0 3px #2a4639; }
-.room .pit { background: #060d0a; }
-.room .pit::after { content: ""; position: absolute; inset: 0 0 auto; height: 22%; background: #1c3128; }
-.room .door { background: repeating-linear-gradient(90deg, #cfe0d4 0 10%, #2a4639 10% 20%); }
-.room .door.open { background: var(--green); }
-.room button.cell { cursor: pointer; background: #41705a; box-shadow: inset 0 0 0 3px var(--green); }
-.room button.cell:hover { background: var(--green); }
-.room .piece { position: absolute; left: 0; top: 0; width: calc((100% - 16px) / 5); aspect-ratio: 1; pointer-events: none; transform: translate(calc(var(--x) * (100% + 4px)), calc(var(--y) * (100% + 4px))); transition: transform .28s cubic-bezier(.3, .9, .35, 1), opacity .2s; }
-.room .piece svg { width: 100%; height: 100%; display: block; }
-.room .piece.gone { opacity: 0; }
+.room { background: var(--ink); color: var(--paper); padding: clamp(1rem, 1.7vw, 1.6rem); width: 100%; max-width: 28rem; justify-self: end; }
+.room .stage { --px: 3px; --tile: calc(var(--px) * 16); position: relative; width: calc(var(--tile) * 7); height: calc(var(--tile) * 7); margin: 0 auto; background: url("../assets/img/sk/room-bg.webp") 0 0 / 100% 100%; }
+.room .stage, .room .stage * { image-rendering: pixelated; }
+.room .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 30; background: radial-gradient(circle at 50% 46%, transparent 45%, #0c0714b3 100%); }
+.room .torch { position: absolute; z-index: 1; top: calc(var(--px) * -1); left: calc(var(--tile) * 2); width: var(--tile); height: var(--tile); background: url("../assets/img/sk/room-torch.webp") 0 0 / 400% 100%; animation: torch .53s steps(4) infinite; }
+.room .torch + .torch { left: calc(var(--tile) * 4); animation-delay: -.2s; }
+@keyframes torch { to { background-position-x: calc(var(--tile) * -4); } }
+.room .grid { position: absolute; inset: var(--tile); display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; }
+.room .cell { background: none; border: 0; padding: 0; position: relative; }
+.room .pit, .room .door { --props: url("../assets/img/sk/room-props.webp"); background: var(--props) 0 100% / calc(var(--tile) * 5) calc(var(--tile) * 1.5); }
+.room .door { background-position: calc(var(--tile) * -3) 100%; overflow: hidden; }
+.room .door::before { content: ""; position: absolute; inset: 0; background: var(--props) calc(var(--tile) * -4) 100% / calc(var(--tile) * 5) calc(var(--tile) * 1.5); transition: translate .7s steps(12) .3s; }
+.room .door.open::before { translate: 0 -100%; }
+.room button.cell { cursor: pointer; z-index: 20; }
+.room button.cell::after { content: ""; position: absolute; inset: var(--px); background: #6cc48a59; box-shadow: inset 0 0 0 var(--px) var(--green); }
+.room button.cell:hover::after { background: #6cc48aa6; }
+.room .piece { position: absolute; left: 0; top: 0; pointer-events: none; transform: translate(calc(var(--x) * var(--tile)), calc(var(--y) * var(--tile))); transition: transform var(--t, 0s) linear; }
+.room .sprite { width: var(--tile); height: var(--tile); }
+.room .sprite::before { content: ""; position: absolute; inset: calc(var(--tile) * -1); background: url("../assets/img/sk/room-sprites.webp") calc(var(--col, 0) * var(--tile) * -3) calc(var(--row, 0) * var(--tile) * -3) / calc(var(--tile) * 39) calc(var(--tile) * 30); }
+.room .sprite[data-enemy] { --row: 8; }
+.room .flip::before { scale: -1 1; }
+.room .prop { width: var(--tile); height: calc(var(--tile) * 1.5); margin-top: calc(var(--tile) * -.5); background: url("../assets/img/sk/room-props.webp") calc(var(--tile) * -1) 0 / calc(var(--tile) * 5) 100%; }
+.room .pillar { background-position-x: calc(var(--tile) * -2); }
+.room .piece.gone { visibility: hidden; }
 .room .hand { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 1rem; }
 .room .card { aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer; transition: translate .15s; display: grid; place-items: center; }
 .room .card img { width: 100%; height: auto; display: block; }
