@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-base="../" data-project="square-keeper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square Keeper – David Saiz, Game Designer</title>
+<meta name="description" content="Case study: how Square Keeper teaches, tests and combines a few simple rules across 45 rooms, and why nine of those rooms changed place.">
+<link rel="canonical" href="https://dsaizv-ui.github.io/work/square-keeper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Square Keeper – David Saiz, Game Designer">
+<meta property="og:description" content="Case study: how Square Keeper teaches, tests and combines a few simple rules across 45 rooms, and why nine of those rooms changed place.">
+<meta property="og:url" content="https://dsaizv-ui.github.io/work/square-keeper.html">
+<meta property="og:image" content="https://dsaizv-ui.github.io/assets/og/square-keeper.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../data/site.js"></script>
+<script src="../data/projects.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/diagrams.js" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main id="main" class="case">
+  <header class="case-head"><div class="wrap">
+    <h1>Square Keeper</h1>
+    <div class="intro">
+      <p class="summary">A dungeon puzzle game where every move is a card and every card works once. This case study is about the reasoning behind its rules and its 45 rooms.</p>
+      <project-facts></project-facts>
+    </div>
+  </div></header>
+  <figure class="case-art"><img src="../assets/img/sk-hero-960.webp" srcset="../assets/img/sk-hero-960.webp 960w, ../assets/img/sk-hero-1920.webp 1920w" sizes="100vw" width="1920" height="620" alt="Square Keeper key art: a sword-wielding hero faces a one-eyed blue slime in a cave" fetchpriority="high"></figure>
+
+<section><div class="wrap">
+    <h2>The design problems</h2>
+    <div class="prose">
+      <p>Every room deals a fixed hand. Each card is one action and works once. The room, the enemies, the exit and the hand are all visible from the start, so nothing depends on luck or speed.</p>
+      <p>That puts all the weight on the design. These are the six questions behind it.</p>
+      <p>I made the game with a team at Kanak Studio. Most of the design decisions on this page were mine, and so were most of the 45 rooms.</p>
+    </div>
+    <dl class="sk-index full">
+      <div><dt><a href="#depth">Mechanical depth</a></dt><dd>How can a handful of cards stay interesting for 45 rooms?</dd></div>
+      <div><dt><a href="#space">Spatial reasoning</a></dt><dd>How do you get players to think about where an action ends?</dd></div>
+      <div><dt><a href="#teach">Teaching, testing and mastery</a></dt><dd>When is a player ready to combine two ideas?</dd></div>
+      <div><dt><a href="#curve">Difficulty curve</a></dt><dd>What should get harder: the pieces, or what you do with them?</dd></div>
+      <div><dt><a href="#iteration">Level design iteration</a></dt><dd>What do you do with a good room in the wrong place?</dd></div>
+      <div><dt><a href="#emergent">Emergent puzzle design</a></dt><dd>How do a few simple rules keep producing new situations?</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="depth"><div class="wrap">
+    <h2>Mechanical depth</h2>
+    <dl class="why">
+      <div><dt>Problem</dt><dd>In a game about spending cards, an attack that only removes an enemy asks one question: when do I play it?</dd></div>
+      <div><dt>Decision</dt><dd>The sword moves you forward as it hits, as far as it reaches. Combat and movement are one action.</dd></div>
+      <div><dt>Purpose</dt><dd>Attacking becomes a decision about position as well as offence. You have to know where you will end up, and what that does to the cards still in your hand.</dd></div>
+    </dl>
+    <dl class="sk-cards full">
+      <div><dt><span class="fan"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="" loading="lazy"><img src="../assets/img/sk/card-boot-3.webp" width="180" height="240" alt="" loading="lazy"></span>Boot</dt><dd>Walks one, two or three tiles in a straight line.</dd></div>
+      <div><dt><span class="fan"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="" loading="lazy"><img src="../assets/img/sk/card-sword-3.webp" width="180" height="240" alt="" loading="lazy"></span>Sword</dt><dd>Hits every enemy in reach, then moves you the same distance.</dd></div>
+      <div><dt><span class="fan"><img src="../assets/img/sk/card-spear-1.webp" width="180" height="240" alt="" loading="lazy"><img src="../assets/img/sk/card-spear-2.webp" width="180" height="240" alt="" loading="lazy"></span>Spear</dt><dd>Hits every enemy in reach. You stay put.</dd></div>
+      <div><dt><span class="fan"><img src="../assets/img/sk/card-bow.webp" width="180" height="240" alt="" loading="lazy"></span>Bow</dt><dd>Hits the first enemy in line, at any distance. You stay put.</dd></div>
+    </dl>
+    <div class="prose"><p>The other weapons define the sword by contrast. The spear has the same reach without the step, and the bow works from any distance. The same enemy becomes a different problem depending on which one you are dealt.</p></div>
+    <div class="pair full">
+      <figure><img src="../assets/img/sk-2-960.webp" srcset="../assets/img/sk-2-960.webp 960w, ../assets/img/sk-2-1920.webp 1920w" sizes="(max-width: 40rem) 100vw, 48vw" width="1920" height="1080" alt="A bow card is raised above the hand while the tiles it can target light up" loading="lazy"><figcaption>Picking up the bow lights the tiles it can be aimed at.</figcaption></figure>
+      <figure><img src="../assets/img/sk-4-960.webp" srcset="../assets/img/sk-4-960.webp 960w, ../assets/img/sk-4-1920.webp 1920w" sizes="(max-width: 40rem) 100vw, 48vw" width="1920" height="1080" alt="A larger room with several slimes, gaps in the floor, one boot card and four sword cards" loading="lazy"><figcaption>One boot, four swords. Here the swords do most of the walking.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="space"><div class="wrap">
+    <h2>Spatial reasoning</h2>
+    <dl class="why">
+      <div><dt>Problem</dt><dd>A sword that moves you is easy to explain and easy to forget, because most games teach you that attacking happens on the spot.</dd></div>
+      <div><dt>Decision</dt><dd>Two rooms after the first sword, room 5 puts a gap directly behind the slime and deals a sword that reaches two tiles.</dd></div>
+      <div><dt>Purpose</dt><dd>The gap is deliberate. The obvious attack kills the slime and drops you in, so the room moves the question from “can I hit it?” to “where do I land?”</dd></div>
+    </dl>
+    <div class="sk-routes two full">
+      <figure><div class="route" style="--w:5"><img src="../assets/img/sk/room-05.webp" width="320" height="384" alt="Room 5: one slime" style="--w:5" loading="lazy"><svg viewBox="0 0 5 6" aria-hidden="true"><rect class="from" x="1.3" y="3.3" width=".4" height=".4"/><path class="s" d="M1.5 3.5L3.5 3.5"/><path class="dead" d="M3.25 3.25l.5 .5m0 -.5l-.5 .5"/></svg></div><figcaption><b>Strike from the start.</b> The slime is gone, and so are you.</figcaption></figure>
+      <figure><div class="route" style="--w:5"><img src="../assets/img/sk/room-05.webp" width="320" height="384" alt="Room 5: one slime" style="--w:5" loading="lazy"><svg viewBox="0 0 5 6" aria-hidden="true"><rect class="from" x="1.3" y="3.3" width=".4" height=".4"/><path class="b" d="M1.5 3.5L1.5 2.5"/><path class="s" d="M1.5 2.5L3.5 4.5"/><path class="b" d="M3.5 4.5L2.5 4.5"/><path class="b" d="M2.5 4.5L2.5 5.5"/><circle class="b" cx="1.5" cy="2.5" r=".25"/><text x="1.5" y="2.61">1</text><circle class="s" cx="3.5" cy="4.5" r=".25"/><text x="3.5" y="4.61">2</text><circle class="b" cx="2.5" cy="4.5" r=".25"/><text x="2.5" y="4.61">3</text><circle class="b" cx="2.5" cy="5.5" r=".25"/><text x="2.5" y="5.61">4</text></svg></div><figcaption><b>Step up first.</b> The same sword, played diagonally, lands you past the gap. Two boots finish it.</figcaption></figure>
+      <p class="sk-key"><span class="k from">Start</span><span class="k b">Boot</span><span class="k s">Sword</span></p>
+    </div>
+  </div></section>
+
+  <section id="teach"><div class="wrap">
+    <h2>Teaching, testing and mastery</h2>
+    <dl class="why">
+      <div><dt>Problem</dt><dd>When everything arrives at once, a player who fails cannot tell which idea they misread.</dd></div>
+      <div><dt>Decision</dt><dd>Introduce mechanics individually, let the player experiment with them in controlled situations, and only then ask for combinations.</dd></div>
+      <div><dt>Purpose</dt><dd>By the time a room is hard, every piece in it is familiar. What is left to work out is how the pieces fit together.</dd></div>
+    </dl>
+    <div class="sk-teach full" role="table" aria-label="One room per enemy for teaching, testing and mastery">
+      <div class="head" role="row"><span role="columnheader">Enemy</span><span role="columnheader">Teach</span><span role="columnheader">Test</span><span role="columnheader">Master</span></div>
+      <div class="line" role="row"><div role="rowheader"><h3>Slime</h3><p>stands still</p></div>
+        <div role="cell"><span class="stage">Teach</span><img src="../assets/img/sk/room-03.webp" width="384" height="320" alt="Room 3: one slime" style="--w:6" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"></div><p><b>Room 3.</b> One slime, one sword, two steps.</p></div>
+        <div role="cell"><span class="stage">Test</span><img src="../assets/img/sk/room-08.webp" width="384" height="384" alt="Room 8: five slimes" style="--w:6" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"></div><p><b>Room 8.</b> Five slimes. Each sword now has to leave you in the right place for the next.</p></div>
+        <div role="cell"><span class="stage">Master</span><img src="../assets/img/sk/room-42.webp" width="448" height="512" alt="Room 42: seven slimes" style="--w:7" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"><img src="../assets/img/sk/card-sword-3.webp" width="180" height="240" alt="Sword 3" loading="lazy"></div><p><b>Room 42.</b> Seven slimes, three swords. No tile of reach to spare.</p></div></div>
+      <div class="line" role="row"><div role="rowheader"><h3>Spider</h3><p>kills on the tile it faces</p></div>
+        <div role="cell"><span class="stage">Teach</span><img src="../assets/img/sk/room-10.webp" width="384" height="320" alt="Room 10: one slime, one spider" style="--w:6" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"></div><p><b>Room 10.</b> One spider, next to an enemy you already know.</p></div>
+        <div role="cell"><span class="stage">Test</span><img src="../assets/img/sk/room-14.webp" width="256" height="512" alt="Room 14: four spiders" style="--w:4" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-spear-1.webp" width="180" height="240" alt="Spear 1" loading="lazy"></div><p><b>Room 14.</b> Four spiders in a block. Which side is safe changes with every kill.</p></div>
+        <div role="cell"><span class="stage">Master</span><img src="../assets/img/sk/room-37.webp" width="320" height="448" alt="Room 37: four spiders" style="--w:5" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"></div><p><b>Room 37.</b> Four spiders and no spear, so every attack also moves you.</p></div></div>
+      <div class="line" role="row"><div role="rowheader"><h3>Orc</h3><p>paces back and forth</p></div>
+        <div role="cell"><span class="stage">Teach</span><img src="../assets/img/sk/room-19.webp" width="256" height="448" alt="Room 19: one orc" style="--w:4" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-spear-1.webp" width="180" height="240" alt="Spear 1" loading="lazy"></div><p><b>Room 19.</b> One orc in a corridor. Learn its step, then use the spear.</p></div>
+        <div role="cell"><span class="stage">Test</span><img src="../assets/img/sk/room-24.webp" width="448" height="512" alt="Room 24: one slime, two orcs" style="--w:7" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"></div><p><b>Room 24.</b> Two orcs to time, on a floor full of gaps.</p></div>
+        <div role="cell"><span class="stage">Master</span><img src="../assets/img/sk/room-40.webp" width="384" height="448" alt="Room 40: one slime, two orcs" style="--w:6" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-sword-1.webp" width="180" height="240" alt="Sword 1" loading="lazy"><img src="../assets/img/sk/card-sword-2.webp" width="180" height="240" alt="Sword 2" loading="lazy"><img src="../assets/img/sk/card-bow.webp" width="180" height="240" alt="Bow" loading="lazy"></div><p><b>Room 40.</b> Three enemies, three weapons, two steps.</p></div></div>
+      <div class="line" role="row"><div role="rowheader"><h3>Rat</h3><p>retreats from you</p></div>
+        <div role="cell"><span class="stage">Teach</span><img src="../assets/img/sk/room-28.webp" width="320" height="448" alt="Room 28: one rat" style="--w:5" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-spear-1.webp" width="180" height="240" alt="Spear 1" loading="lazy"></div><p><b>Room 28.</b> One rat, one spear. See how it moves.</p></div>
+        <div role="cell"><span class="stage">Test</span><img src="../assets/img/sk/room-33.webp" width="384" height="448" alt="Room 33: one orc, one rat" style="--w:6" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-spear-1.webp" width="180" height="240" alt="Spear 1" loading="lazy"><img src="../assets/img/sk/card-spear-2.webp" width="180" height="240" alt="Spear 2" loading="lazy"></div><p><b>Room 33.</b> A rat and an orc among four gaps.</p></div>
+        <div role="cell"><span class="stage">Master</span><img src="../assets/img/sk/room-45.webp" width="448" height="384" alt="Room 45: two rats, spikes" style="--w:7" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"></div><p><b>Room 45.</b> Two rats, spikes and no weapons.</p></div></div>
+    </div>
+  </div></section>
+
+  <section id="curve"><div class="wrap">
+    <h2>Difficulty curve</h2>
+    <dl class="why">
+      <div><dt>Problem</dt><dd>Adding enemies or tiles makes a room harder, but it does not mean the player has learned anything.</dd></div>
+      <div><dt>Decision</dt><dd>Order the rooms by how much command of the mechanics they need. Each of the first four pages is built around one new enemy. The last page adds nothing new.</dd></div>
+      <div><dt>Purpose</dt><dd>The end of the game tests understanding. The player arrives with every tool and has to combine them.</dd></div>
+    </dl>
+    <div class="sk-book full">
+      <article>
+        <div><h3>Slime</h3><p>Stands still. Touch it and you die.</p><p>Sword in room 3, gaps in room 5.</p></div>
+        <ol start="1">
+          <li><img src="../assets/img/sk/room-01.webp" width="320" height="384" alt="Room 1: no enemies" style="--w:5" loading="lazy"><span>1</span></li>
+          <li><img src="../assets/img/sk/room-02.webp" width="256" height="384" alt="Room 2: no enemies" style="--w:4" loading="lazy"><span>2</span></li>
+          <li class=new><img src="../assets/img/sk/room-03.webp" width="384" height="320" alt="Room 3: one slime" style="--w:6" loading="lazy"><span>3</span></li>
+          <li><img src="../assets/img/sk/room-04.webp" width="320" height="320" alt="Room 4: two slimes" style="--w:5" loading="lazy"><span>4</span></li>
+          <li><img src="../assets/img/sk/room-05.webp" width="320" height="384" alt="Room 5: one slime" style="--w:5" loading="lazy"><span>5</span></li>
+          <li><img src="../assets/img/sk/room-06.webp" width="448" height="384" alt="Room 6: one slime" style="--w:7" loading="lazy"><span>6</span></li>
+          <li><img src="../assets/img/sk/room-07.webp" width="448" height="320" alt="Room 7: four slimes" style="--w:7" loading="lazy"><span>7</span></li>
+          <li><img src="../assets/img/sk/room-08.webp" width="384" height="384" alt="Room 8: five slimes" style="--w:6" loading="lazy"><span>8</span></li>
+          <li><img src="../assets/img/sk/room-09.webp" width="448" height="448" alt="Room 9: four slimes" style="--w:7" loading="lazy"><span>9</span></li>
+        </ol>
+      </article>
+      <article>
+        <div><h3>Spider</h3><p>Stands still too, but kills you on the tile it faces.</p><p>Spear in room 12.</p></div>
+        <ol start="10">
+          <li class=new><img src="../assets/img/sk/room-10.webp" width="384" height="320" alt="Room 10: one slime, one spider" style="--w:6" loading="lazy"><span>10</span></li>
+          <li><img src="../assets/img/sk/room-11.webp" width="384" height="384" alt="Room 11: three spiders" style="--w:6" loading="lazy"><span>11</span></li>
+          <li><img src="../assets/img/sk/room-12.webp" width="384" height="320" alt="Room 12: one slime, one spider" style="--w:6" loading="lazy"><span>12</span></li>
+          <li><img src="../assets/img/sk/room-13.webp" width="320" height="384" alt="Room 13: one slime, one spider" style="--w:5" loading="lazy"><span>13</span></li>
+          <li><img src="../assets/img/sk/room-14.webp" width="256" height="512" alt="Room 14: four spiders" style="--w:4" loading="lazy"><span>14</span></li>
+          <li><img src="../assets/img/sk/room-15.webp" width="320" height="320" alt="Room 15: four spiders" style="--w:5" loading="lazy"><span>15</span></li>
+          <li><img src="../assets/img/sk/room-16.webp" width="448" height="384" alt="Room 16: two slimes, two spiders" style="--w:7" loading="lazy"><span>16</span></li>
+          <li><img src="../assets/img/sk/room-17.webp" width="448" height="576" alt="Room 17: one slime, two spiders" style="--w:7" loading="lazy"><span>17</span></li>
+          <li><img src="../assets/img/sk/room-18.webp" width="320" height="448" alt="Room 18: five spiders" style="--w:5" loading="lazy"><span>18</span></li>
+        </ol>
+      </article>
+      <article>
+        <div><h3>Orc</h3><p>Walks back and forth, one tile every turn.</p><p>Bow in room 20.</p></div>
+        <ol start="19">
+          <li class=new><img src="../assets/img/sk/room-19.webp" width="256" height="448" alt="Room 19: one orc" style="--w:4" loading="lazy"><span>19</span></li>
+          <li><img src="../assets/img/sk/room-20.webp" width="256" height="384" alt="Room 20: one orc" style="--w:4" loading="lazy"><span>20</span></li>
+          <li><img src="../assets/img/sk/room-21.webp" width="320" height="576" alt="Room 21: one slime, one spider" style="--w:5" loading="lazy"><span>21</span></li>
+          <li><img src="../assets/img/sk/room-22.webp" width="320" height="384" alt="Room 22: one slime, one orc" style="--w:5" loading="lazy"><span>22</span></li>
+          <li><img src="../assets/img/sk/room-23.webp" width="448" height="384" alt="Room 23: three slimes" style="--w:7" loading="lazy"><span>23</span></li>
+          <li><img src="../assets/img/sk/room-24.webp" width="448" height="512" alt="Room 24: one slime, two orcs" style="--w:7" loading="lazy"><span>24</span></li>
+          <li><img src="../assets/img/sk/room-25.webp" width="448" height="384" alt="Room 25: one slime, one orc" style="--w:7" loading="lazy"><span>25</span></li>
+          <li><img src="../assets/img/sk/room-26.webp" width="384" height="384" alt="Room 26: one slime, one spider, one orc" style="--w:6" loading="lazy"><span>26</span></li>
+          <li><img src="../assets/img/sk/room-27.webp" width="448" height="448" alt="Room 27: two slimes, one spider, one orc" style="--w:7" loading="lazy"><span>27</span></li>
+        </ol>
+      </article>
+      <article>
+        <div><h3>Rat</h3><p>Steps away when you stop next to it.</p><p>Spikes in room 29, up for two turns out of four.</p></div>
+        <ol start="28">
+          <li class=new><img src="../assets/img/sk/room-28.webp" width="320" height="448" alt="Room 28: one rat" style="--w:5" loading="lazy"><span>28</span></li>
+          <li><img src="../assets/img/sk/room-29.webp" width="256" height="384" alt="Room 29: one rat, spikes" style="--w:4" loading="lazy"><span>29</span></li>
+          <li><img src="../assets/img/sk/room-30.webp" width="384" height="448" alt="Room 30: no enemies, spikes" style="--w:6" loading="lazy"><span>30</span></li>
+          <li><img src="../assets/img/sk/room-31.webp" width="384" height="384" alt="Room 31: four slimes, spikes" style="--w:6" loading="lazy"><span>31</span></li>
+          <li><img src="../assets/img/sk/room-32.webp" width="448" height="512" alt="Room 32: one orc, one rat" style="--w:7" loading="lazy"><span>32</span></li>
+          <li><img src="../assets/img/sk/room-33.webp" width="384" height="448" alt="Room 33: one orc, one rat" style="--w:6" loading="lazy"><span>33</span></li>
+          <li><img src="../assets/img/sk/room-34.webp" width="384" height="448" alt="Room 34: one slime, two rats" style="--w:6" loading="lazy"><span>34</span></li>
+          <li><img src="../assets/img/sk/room-35.webp" width="448" height="448" alt="Room 35: one slime, spikes" style="--w:7" loading="lazy"><span>35</span></li>
+          <li><img src="../assets/img/sk/room-36.webp" width="384" height="384" alt="Room 36: one spider, one orc, one rat, spikes" style="--w:6" loading="lazy"><span>36</span></li>
+        </ol>
+      </article>
+      <article>
+        <div><h3>No new pieces</h3><p>The final page is all red. It mixes everything the other four taught.</p></div>
+        <ol start="37">
+          <li><img src="../assets/img/sk/room-37.webp" width="320" height="448" alt="Room 37: four spiders" style="--w:5" loading="lazy"><span>37</span></li>
+          <li><img src="../assets/img/sk/room-38.webp" width="384" height="448" alt="Room 38: four spiders" style="--w:6" loading="lazy"><span>38</span></li>
+          <li><img src="../assets/img/sk/room-39.webp" width="384" height="384" alt="Room 39: four slimes, one spider, one orc" style="--w:6" loading="lazy"><span>39</span></li>
+          <li><img src="../assets/img/sk/room-40.webp" width="384" height="448" alt="Room 40: one slime, two orcs" style="--w:6" loading="lazy"><span>40</span></li>
+          <li><img src="../assets/img/sk/room-41.webp" width="320" height="448" alt="Room 41: one slime, two spiders, one orc" style="--w:5" loading="lazy"><span>41</span></li>
+          <li><img src="../assets/img/sk/room-42.webp" width="448" height="512" alt="Room 42: seven slimes" style="--w:7" loading="lazy"><span>42</span></li>
+          <li><img src="../assets/img/sk/room-43.webp" width="384" height="384" alt="Room 43: one spider, one orc, one rat, spikes" style="--w:6" loading="lazy"><span>43</span></li>
+          <li><img src="../assets/img/sk/room-44.webp" width="384" height="384" alt="Room 44: two orcs, one rat" style="--w:6" loading="lazy"><span>44</span></li>
+          <li><img src="../assets/img/sk/room-45.webp" width="448" height="384" alt="Room 45: two rats, spikes" style="--w:7" loading="lazy"><span>45</span></li>
+        </ol>
+      </article>
+    </div>
+    <div class="sk-proof full">
+      <figure><div class="route" style="--w:7"><img src="../assets/img/sk/room-42.webp" width="448" height="512" alt="Room 42: seven slimes" style="--w:7" loading="lazy"><svg viewBox="0 0 7 8" aria-hidden="true"><rect class="from" x="3.3" y="6.3" width=".4" height=".4"/><path class="s" d="M3.5 6.5L1.5 4.5"/><path class="b" d="M1.5 4.5L1.5 5.5"/><path class="s" d="M1.5 5.5L4.5 2.5"/><path class="s" d="M4.5 2.5L4.5 4.5"/><path class="b" d="M4.5 4.5L3.5 4.5"/><circle class="s" cx="1.5" cy="4.5" r=".25"/><text x="1.5" y="4.61">1</text><circle class="b" cx="1.5" cy="5.5" r=".25"/><text x="1.5" y="5.61">2</text><circle class="s" cx="4.5" cy="2.5" r=".25"/><text x="4.5" y="2.61">3</text><circle class="s" cx="4.5" cy="4.5" r=".25"/><text x="4.5" y="4.61">4</text><circle class="b" cx="3.5" cy="4.5" r=".25"/><text x="3.5" y="4.61">5</text></svg></div></figure>
+      <div>
+        <h3>Room 42: hard without anything new</h3>
+        <p>The only enemy is the slime, the first one in the game. The cards are boots and swords, the first two in the game.</p>
+        <p>There are seven slimes. The three swords reach three, two and two tiles. Every tile of every attack has to hit, and every landing has to set up the next one.</p>
+        <ol>
+          <li>Sword 2, up and left. Two slimes.</li>
+          <li>Boot, down.</li>
+          <li>Sword 3, up and right. Three slimes.</li>
+          <li>Sword 2, down. Two slimes.</li>
+          <li>Boot, left, through the gate.</li>
+        </ol>
+        <p class="sk-key"><span class="k from">Start</span><span class="k b">Boot</span><span class="k s">Sword</span></p>
+      </div>
+    </div>
+    <div class="prose"><p>The curve also needs a way around its peaks. On the first four pages, six rooms are green and three are red. Beating the sixth opens the red ones and the first six of the next page, so a player can leave a hard room for later and keep learning.</p></div>
+    <level-unlock class="full"></level-unlock>
+  </div></section>
+
+  <section id="iteration"><div class="wrap">
+    <h2>Level design iteration</h2>
+    <dl class="why">
+      <div><dt>Problem</dt><dd>In March 2021 the book had 40 rooms. Playtesting showed us that nine of them were in the wrong place. They asked for more than the player had been able to practise by that point. They were not only harder: they needed a firmer grasp of the mechanics and of how they combine.</dd></div>
+      <div><dt>Decision</dt><dd>Move those nine rooms, almost unchanged, to a final page. Five new rooms joined the first four pages, and the book grew to 45.</dd></div>
+      <div><dt>Purpose</dt><dd>Improve the difficulty curve. The challenge of each room stays, and it arrives once the player has the knowledge to meet it.</dd></div>
+    </dl>
+    <ol class="sk-moves full">
+      <li><img src="../assets/img/sk/room-37.webp" width="320" height="448" alt="Room 37: four spiders" style="--w:5" loading="lazy"><span><s>16</s> <b>37</b></span></li>
+      <li><img src="../assets/img/sk/room-38.webp" width="384" height="448" alt="Room 38: four spiders" style="--w:6" loading="lazy"><span><s>18</s> <b>38</b></span></li>
+      <li><img src="../assets/img/sk/room-39.webp" width="384" height="384" alt="Room 39: four slimes, one spider, one orc" style="--w:6" loading="lazy"><span><s>27</s> <b>39</b></span></li>
+      <li><img src="../assets/img/sk/room-40.webp" width="384" height="448" alt="Room 40: one slime, two orcs" style="--w:6" loading="lazy"><span><s>25</s> <b>40</b></span></li>
+      <li><img src="../assets/img/sk/room-41.webp" width="320" height="448" alt="Room 41: one slime, two spiders, one orc" style="--w:5" loading="lazy"><span><s>26</s> <b>41</b></span></li>
+      <li><img src="../assets/img/sk/room-42.webp" width="448" height="512" alt="Room 42: seven slimes" style="--w:7" loading="lazy"><span><s>35</s> <b>42</b></span></li>
+      <li><img src="../assets/img/sk/room-43.webp" width="384" height="384" alt="Room 43: one spider, one orc, one rat, spikes" style="--w:6" loading="lazy"><span><s>36</s> <b>43</b></span></li>
+      <li><img src="../assets/img/sk/room-44.webp" width="384" height="384" alt="Room 44: two orcs, one rat" style="--w:6" loading="lazy"><span><s>39</s> <b>44</b></span></li>
+      <li><img src="../assets/img/sk/room-45.webp" width="448" height="384" alt="Room 45: two rats, spikes" style="--w:7" loading="lazy"><span><s>40</s> <b>45</b></span></li>
+    </ol>
+    <p class="sk-note full">The nine rooms, with their position in March 2021 and in the released game.</p>
+    <div class="prose"><p>Moving rooms was one kind of change. Redrawing them was another. In each pair, March is on the left and the later version on the right.</p></div>
+    <div class="sk-edits full">
+      <figure><div><img src="../assets/img/sk/march-07.webp" width="448" height="320" alt="Room 7 in March 2021: four slimes around one gap" style="--w:7" loading="lazy"><img src="../assets/img/sk/room-07.webp" width="448" height="320" alt="Room 7: four slimes" style="--w:7" loading="lazy"></div><figcaption>Room 7. A gap closes the corner above the gate.</figcaption></figure>
+      <figure><div><img src="../assets/img/sk/march-23.webp" width="448" height="384" alt="Room 23 in March 2021: three slimes on an open floor" style="--w:7" loading="lazy"><img src="../assets/img/sk/room-23.webp" width="448" height="384" alt="Room 23: three slimes" style="--w:7" loading="lazy"></div><figcaption>Room 23. A fire and two gaps break up the open floor.</figcaption></figure>
+      <figure><div><img src="../assets/img/sk/march-38.webp" width="384" height="448" alt="Room 38 in March 2021: an orc and a rat in an empty room" style="--w:6" loading="lazy"><img src="../assets/img/sk/room-33.webp" width="384" height="448" alt="Room 33: one orc, one rat" style="--w:6" loading="lazy"></div><figcaption>Room 38, later 33. Four gaps surround an orc and a rat that used to have the room to themselves.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="emergent"><div class="wrap">
+    <h2>Emergent puzzle design</h2>
+    <dl class="why">
+      <div><dt>Problem</dt><dd>Every new piece costs the player time to learn. A game built by adding pieces runs out of patience before it runs out of ideas.</dd></div>
+      <div><dt>Decision</dt><dd>Keep each rule small and let the rules act on each other. Enemies, gaps and spikes all care about the same thing: where somebody is standing.</dd></div>
+      <div><dt>Purpose</dt><dd>New situations come from combinations, so the player discovers them by reasoning instead of being told.</dd></div>
+    </dl>
+    <div class="prose">
+      <h3>A step becomes an attack</h3>
+      <p>The rat retreats when you stop next to it. Gaps and raised spikes kill whatever stands on them. Put those together and walking is a weapon: you choose the side you approach from, and the rat does the rest.</p>
+      <p>Room 29 sets it up with one rat and five boots. Room 45, the last in the book, has two rats and seven boots. They are the only rooms with enemies that deal no weapon.</p>
+    </div>
+    <div class="sk-rats full">
+      <figure><img src="../assets/img/sk/room-29.webp" width="256" height="384" alt="Room 29: one rat, spikes" style="--w:4" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"></div><figcaption>Room 29. One rat, one spike trap, five boots.</figcaption></figure>
+      <figure><img src="../assets/img/sk/room-45.webp" width="448" height="384" alt="Room 45: two rats, spikes" style="--w:7" loading="lazy"><div class="sk-hand"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-1.webp" width="180" height="240" alt="Boot 1" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"><img src="../assets/img/sk/card-boot-2.webp" width="180" height="240" alt="Boot 2" loading="lazy"></div><figcaption>Room 45. Two rats, two spike traps, seven boots.</figcaption></figure>
+    </div>
+    <div class="prose">
+      <h3>One room, several answers</h3>
+      <p>The sword’s step lets even a small room hold more than one line of thought. Here are three ways out of room 5, all with the same four cards.</p>
+    </div>
+    <div class="sk-routes three full">
+      <figure><div class="route" style="--w:5"><img src="../assets/img/sk/room-05.webp" width="320" height="384" alt="Room 5: one slime" style="--w:5" loading="lazy"><svg viewBox="0 0 5 6" aria-hidden="true"><rect class="from" x="1.3" y="3.3" width=".4" height=".4"/><path class="b" d="M1.5 3.5L1.5 2.5"/><path class="s" d="M1.5 2.5L3.5 4.5"/><path class="b" d="M3.5 4.5L2.5 4.5"/><path class="b" d="M2.5 4.5L2.5 5.5"/><circle class="b" cx="1.5" cy="2.5" r=".25"/><text x="1.5" y="2.61">1</text><circle class="s" cx="3.5" cy="4.5" r=".25"/><text x="3.5" y="4.61">2</text><circle class="b" cx="2.5" cy="4.5" r=".25"/><text x="2.5" y="4.61">3</text><circle class="b" cx="2.5" cy="5.5" r=".25"/><text x="2.5" y="5.61">4</text></svg></div><figcaption>Strike past the gap.</figcaption></figure>
+      <figure><div class="route" style="--w:5"><img src="../assets/img/sk/room-05.webp" width="320" height="384" alt="Room 5: one slime" style="--w:5" loading="lazy"><svg viewBox="0 0 5 6" aria-hidden="true"><rect class="from" x="1.3" y="3.3" width=".4" height=".4"/><path class="b" d="M1.5 3.5L1.5 2.5"/><path class="b" d="M1.5 2.5L2.5 2.5"/><path class="s" d="M2.5 2.5L2.5 4.5"/><path class="b" d="M2.5 4.5L2.5 5.5"/><circle class="b" cx="1.5" cy="2.5" r=".25"/><text x="1.5" y="2.61">1</text><circle class="b" cx="2.5" cy="2.5" r=".25"/><text x="2.5" y="2.61">2</text><circle class="s" cx="2.5" cy="4.5" r=".25"/><text x="2.5" y="4.61">3</text><circle class="b" cx="2.5" cy="5.5" r=".25"/><text x="2.5" y="5.61">4</text></svg></div><figcaption>Go around and strike down.</figcaption></figure>
+      <figure><div class="route" style="--w:5"><img src="../assets/img/sk/room-05.webp" width="320" height="384" alt="Room 5: one slime" style="--w:5" loading="lazy"><svg viewBox="0 0 5 6" aria-hidden="true"><rect class="from" x="1.3" y="3.3" width=".4" height=".4"/><path class="b" d="M1.5 3.5L1.5 4.5"/><path class="s" d="M1.5 4.5L2.5 3.5"/><path class="b" d="M2.5 3.5L2.5 4.5"/><path class="b" d="M2.5 4.5L2.5 5.5"/><circle class="b" cx="1.5" cy="4.5" r=".25"/><text x="1.5" y="4.61">1</text><circle class="s" cx="2.5" cy="3.5" r=".25"/><text x="2.5" y="3.61">2</text><circle class="b" cx="2.5" cy="4.5" r=".25"/><text x="2.5" y="4.61">3</text><circle class="b" cx="2.5" cy="5.5" r=".25"/><text x="2.5" y="5.61">4</text></svg></div><figcaption>Use the barrel to stop short.</figcaption></figure>
+      <p class="sk-key"><span class="k from">Start</span><span class="k b">Boot</span><span class="k s">Sword</span></p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>What I did</h2>
+    <div class="prose">
+      <ul>
+        <li>Defined, designed and documented the core gameplay, and made most of the design decisions described here.</li>
+        <li>Designed most of the 45 rooms, including rooms 5 and 42, the two solved step by step above.</li>
+        <li>Managed the development: scope, schedule and deadlines with the team.</li>
+      </ul>
+      <p>Made at Kanak Studio with Ian Dorado, Josep Albareda and KoalaInABox. Dungeon and monster art from the WONDERDOT packs.</p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>From student project to consoles</h2>
+    <div class="prose">
+      <p>Square Keeper won Best Game at the ENTI-UB Demo Day in 2021. Jandusoft published it on PlayStation, Xbox, Switch and Steam on 9 June 2022, and it took the Boomer Game prize at the Indie Dev Burger Awards that year.</p>
+    </div>
+    <div class="links">
+      <a class="button" href="https://store.steampowered.com/app/1944730/Square_Keeper/">Trailer and page on Steam</a>
+      <a class="button plain" href="https://store.playstation.com/es-es/product/EP3111-PPSA07894_00-JANDUSOFT0000001">PlayStation</a>
+      <a class="button plain" href="https://www.xbox.com/es-ES/games/store/square-keeper/9NNVNJ54S273">Xbox</a>
+      <a class="button plain" href="https://www.jandusoft.com/squarekeeper/">Publisher</a>
+    </div>
+  </div></section>
+</main>
+<next-project></next-project>
+<site-footer></site-footer>
+</body>
+</html>

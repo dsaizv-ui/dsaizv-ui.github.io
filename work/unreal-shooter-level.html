@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-base="../" data-project="unreal-shooter-level">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal shooter level – David Saiz, Game Designer</title>
+<meta name="description" content="Level design case study: a three-objective multiplayer shooter map in Unreal Engine, from first layout to final routes.">
+<link rel="canonical" href="https://dsaizv-ui.github.io/work/unreal-shooter-level.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal shooter level – David Saiz, Game Designer">
+<meta property="og:description" content="Level design case study: a three-objective multiplayer shooter map in Unreal Engine, from first layout to final routes.">
+<meta property="og:url" content="https://dsaizv-ui.github.io/work/unreal-shooter-level.html">
+<meta property="og:image" content="https://dsaizv-ui.github.io/assets/og/unreal-shooter-level.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../data/site.js"></script>
+<script src="../data/projects.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/diagrams.js" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main id="main" class="case">
+  <header class="case-head"><div class="wrap">
+    <h1>Unreal shooter level</h1>
+    <div class="intro">
+      <p class="summary">A desert map with three objectives and two teams. The centre is a pyramid. Everything that changed between versions is about how you get to it.</p>
+      <project-facts></project-facts>
+    </div>
+  </div></header>
+  <div class="case-head"><figure class="case-art small"><img src="../assets/img/blockout-1009.webp" width="1009" height="666" alt="Aerial view of the desert map blocked out in Unreal, with a pyramid at its centre and a control tower in the corner" fetchpriority="high"></figure></div>
+
+<section><div class="wrap">
+    <h2>Three versions, same origin</h2>
+    <div class="prose">
+      <p>The maps line up exactly, so you can flip between them and watch walls, cover and objectives move. Triangles are team spawns. A, B and C are objectives.</p>
+    </div>
+    <map-iterations class="full"></map-iterations>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>What changed</h2>
+    <dl class="ledger">
+      <div><dt>Centre</dt><dd>C started as a single raised point in open ground. It ends with a platform and bridge to the north and a narrow crossing to the south.</dd></div>
+      <div><dt>Objective B</dt><dd>It left the open ground beside the red spawn for a walled yard with its own cover.</dd></div>
+      <div><dt>Spawns</dt><dd>From open corridors to closed areas with one opening onto the map.</dd></div>
+      <div><dt>North-east</dt><dd>An empty corner became a yard, and then a yard with an extra room connected to it.</dd></div>
+    </dl>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>How it was built</h2>
+    <div class="prose">
+      <p>I designed the map and blocked it out in Unreal Engine on my own. The shooting and multiplayer come from an FPS package.</p>
+    </div>
+  </div></section>
+</main>
+<next-project></next-project>
+<site-footer></site-footer>
+</body>
+</html>
